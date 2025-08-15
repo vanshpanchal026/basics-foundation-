@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeScout Development Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #4CAF50, #2196F3, #FF9800, #9C27B0);
+            border-radius: 2px;
+        }
+        
+        .phase {
+            background: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            position: relative;
+            max-width: 45%;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .phase:nth-child(odd) {
+            margin-left: 0;
+            animation-delay: 0.2s;
+        }
+        
+        .phase:nth-child(even) {
+            margin-left: auto;
+            animation-delay: 0.4s;
+        }
+        
+        .phase::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #4CAF50;
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .phase:nth-child(odd)::before {
+            right: -62px;
+        }
+        
+        .phase:nth-child(even)::before {
+            left: -62px;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .phase-number {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .phase-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .phase-duration {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .resources {
+            margin-top: 20px;
+        }
+        
+        .resource-category {
+            margin-bottom: 15px;
+        }
+        
+        .resource-category h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: #f8f9fa;
+            color: #495057;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin: 5px 5px 5px 0;
+            border-radius: 20px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .resource-link:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .progress-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 25px;
+            height: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            height: 100%;
+            border-radius: 25px;
+            width: 0%;
+            transition: width 2s ease;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .tips-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .tips-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .tip {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .phase {
+                max-width: 100%;
+                margin-left: 60px !important;
+            }
+            
+            .phase::before {
+                left: -62px !important;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .start-button {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+        
+        .start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 TradeScout Development Roadmap</h1>
+            <p class="subtitle">Complete Learning Path for AI-Powered Trading Platform</p>
+        </header>
+        
+        <div class="progress-section">
+            <h3>Overall Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress"></div>
+            </div>
+            <p>Complete this roadmap step-by-step to build your TradeScout platform</p>
+            <button class="start-button" onclick="startJourney()">Start Your Journey!</button>
+        </div>
+        
+        <div class="timeline">
+            <!-- Phase 1: Foundation -->
+            <div class="phase" data-phase="1">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <div class="phase-title">Foundation & Setup</div>
+                    <div class="phase-duration">2-3 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">Python Basics</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Git</span>
+                    <span class="tech-tag">VS Code</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Master the core backend technologies and set up your development environment.</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🎥 Python & FastAPI (Hindi)</h4>
+                        <a href="https://www.youtube.com/watch?v=gfDE2a7MKjA" class="resource-link" target="_blank">Python Complete Course (Code With Harry)</a>
+                        <a href="https://www.youtube.com/watch?v=ccCBdOaDb1w" class="resource-link" target="_blank">FastAPI One Shot (Moh Technology)</a>
+                        <a href="https://www.youtube.com/watch?v=VFu95RjLSQ8" class="resource-link" target="_blank">FastAPI Basic to Advanced (Mind Blowing)</a>
+                        <a href="https://www.youtube.com/watch?v=cxn6qcw1XI8" class="resource-link" target="_blank">FastAPI Introduction (Hindi)</a>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <h4>🗄️ Database (Hindi)</h4>
+                        <a href="https://www.youtube.com/watch?v=cnzka7kF5Zk" class="resource-link" target="_blank">PostgreSQL Master Course (MPrashant)</a>
+                        <a href="https://www.youtube.com/watch?v=RVTPJUJEGOE" class="resource-link" target="_blank">PostgreSQL Complete Tutorial</a>
+                        <a href="https://www.youtube.com/playlist?list=PLCiS1ws9lhBvbGAY3w0853BcUD_4nRYaJ" class="resource-link" target="_blank">PostgreSQL 100+ Videos Playlist</a>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <h4>📚 Free Courses</h4>
+                        <a href="https://www.learnvern.com/course/core-python-programming-tutorial-in-hindi" class="resource-link" target="_blank">Python Course (LearnVern - Free Certificate)</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 2: Frontend & UI -->
+            <div class="phase" data-phase="2">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <div class="phase-title">Frontend Development</div>
+                    <div class="phase-duration">2-3 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Next.js 14</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">TailwindCSS</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Build responsive trading dashboards and user interfaces.</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🎥 React & Next.js (Hindi)</h4>
+                        <a href="https://www.youtube.com/watch?v=lpsLAP4x-tk" class="resource-link" target="_blank">Complete Next.js 13.4 (Thapa Technical)</a>
+                        <a href="https://www.youtube.com/watch?v=1I6Ta_cL7p8" class="resource-link" target="_blank">Next.js v15 Tutorial (Thapa Technical)</a>
+                        <a href="https://courses.chaicode.com/learn/chai-aur-full-stack-nextjs-in-hindi" class="resource-link" target="_blank">Chai aur Full Stack NextJS</a>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <h4>📊 Charts & Visualization</h4>
+                        <a href="https://www.youtube.com/watch?v=dLA2-ue5Msk" class="resource-link" target="_blank">TradingView Charts Integration</a>
+                        <a href="https://github.com/tradingview/charting-library-examples" class="resource-link" target="_blank">TradingView Examples (GitHub)</a>
+                        <a href="https://www.npmjs.com/package/react-ts-tradingview-widgets" class="resource-link" target="_blank">React TradingView Widgets</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 3: AI Integration -->
+            <div class="phase" data-phase="3">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <div class="phase-title">AI & API Integration</div>
+                    <div class="phase-duration">2-3 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">OpenAI API</span>
+                    <span class="tech-tag">REST APIs</span>
+                    <span class="tech-tag">JSON</span>
+                    <span class="tech-tag">Async Programming</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Integrate AI for stock analysis and trading recommendations.</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🤖 AI Integration</h4>
+                        <a href="https://platform.openai.com/docs/quickstart" class="resource-link" target="_blank">OpenAI API Documentation</a>
+                        <a href="https://www.planeks.net/open-ai-api-integration-guide/" class="resource-link" target="_blank">OpenAI Python Integration Guide</a>
+                        <a href="https://www.newhorizons.com/resources/blog/the-complete-guide-for-using-the-openai-python-api" class="resource-link" target="_blank">Complete OpenAI Python Guide</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 4: Data Collection -->
+            <div class="phase" data-phase="4">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <div class="phase-title">Market Data Collection</div>
+                    <div class="phase-duration">2-3 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">Web Scraping</span>
+                    <span class="tech-tag">BeautifulSoup</span>
+                    <span class="tech-tag">Requests</span>
+                    <span class="tech-tag">Market APIs</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Collect real-time stock data from Indian markets (NSE/BSE).</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🕸️ Web Scraping (Hindi)</h4>
+                        <a href="https://www.youtube.com/watch?v=jJJ7E9waBmc" class="resource-link" target="_blank">Web Scraping Python (Great Learning)</a>
+                        <a href="https://www.youtube.com/watch?v=FHt3r_LHeOo" class="resource-link" target="_blank">Web Scraping Tutorial (Learn Code With Durgesh)</a>
+                        <a href="https://www.youtube.com/watch?v=R0LHxKihT-o" class="resource-link" target="_blank">Unique Web Scraping (Digital Daru)</a>
+                        <a href="https://www.youtube.com/watch?v=4tAp9Lu0eDI" class="resource-link" target="_blank">Web Scraping Tutorial (Code With Harry)</a>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <h4>📈 Stock Market Data</h4>
+                        <a href="https://www.screener.in" class="resource-link" target="_blank">Screener.in (Indian Stock Data)</a>
+                        <a href="https://www.promptcloud.com/blog/step-by-step-guide-to-scraping-moneycontrol/" class="resource-link" target="_blank">MoneyControl Scraping Guide</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 5: Deployment -->
+            <div class="phase" data-phase="5">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <div class="phase-title">Deployment & DevOps</div>
+                    <div class="phase-duration">1-2 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Redis</span>
+                    <span class="tech-tag">Docker Compose</span>
+                    <span class="tech-tag">Cloud Deployment</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Deploy your application with proper caching and containerization.</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🐳 Docker & Deployment (Hindi)</h4>
+                        <a href="https://www.youtube.com/watch?v=zCsbp_iBTq8" class="resource-link" target="_blank">Docker Tutorial (Piyush Garg)</a>
+                        <a href="https://www.youtube.com/watch?v=X3Wtjwu0vBI" class="resource-link" target="_blank">Complete Docker Tutorial</a>
+                        <a href="https://www.youtube.com/watch?v=OhnTMWmfTBE" class="resource-link" target="_blank">Docker Course 2025 (MPrashant)</a>
+                        <a href="https://www.youtube.com/watch?v=9bSbNNH4Nqw" class="resource-link" target="_blank">Docker In One Shot (TrainWithShubham)</a>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <h4>💾 Caching</h4>
+                        <a href="https://geshan.com.np/blog/2022/01/redis-docker/" class="resource-link" target="_blank">Redis with Docker Tutorial</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phase 6: Testing & Production -->
+            <div class="phase" data-phase="6">
+                <div class="phase-header">
+                    <div class="phase-number">6</div>
+                    <div class="phase-title">Testing & Production</div>
+                    <div class="phase-duration">1-2 weeks</div>
+                </div>
+                
+                <div class="tech-stack">
+                    <span class="tech-tag">Testing</span>
+                    <span class="tech-tag">Authentication</span>
+                    <span class="tech-tag">JWT</span>
+                    <span class="tech-tag">Security</span>
+                    <span class="tech-tag">Monitoring</span>
+                </div>
+                
+                <p><strong>Focus:</strong> Add authentication, testing, and prepare for production deployment.</p>
+                
+                <div class="resources">
+                    <div class="resource-category">
+                        <h4>🔐 Authentication</h4>
+                        <a href="https://testdriven.io/blog/fastapi-jwt-auth/" class="resource-link" target="_blank">FastAPI JWT Authentication</a>
+                        <a href="https://dev.to/spaceofmiah/jwt-authentication-in-fastapi-comprehensive-guide--c0p" class="resource-link" target="_blank">JWT FastAPI Guide</a>
+                        <a href="https://neon.com/guides/fastapi-jwt" class="resource-link" target="_blank">FastAPI JWT with PostgreSQL</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tips-section">
+            <h3>💡 Pro Tips for Success</h3>
+            
+            <div class="tip">
+                <strong>🎯 Start Small:</strong> Begin with Phase 1 and complete each phase thoroughly before moving to the next. Don't skip fundamentals!
+            </div>
+            
+            <div class="tip">
+                <strong>⏰ Daily Schedule:</strong> Study 2-3 hours daily (12pm-3pm during your free time). Practice coding for 1 hour daily.
+            </div>
+            
+            <div class="tip">
+                <strong>🏗️ Build Projects:</strong> Create small projects after each phase. This will reinforce your learning and build your portfolio.
+            </div>
+            
+            <div class="tip">
+                <strong>🤝 Join Communities:</strong> Join Discord servers and GitHub communities for help and networking.
+            </div>
+            
+            <div class="tip">
+                <strong>📱 Stay Updated:</strong> Follow tech YouTubers and join coding communities to stay updated with latest trends.
+            </div>
+            
+            <div class="tip">
+                <strong>💰 Free Resources:</strong> All linked resources are free! Take advantage of Hindi tutorials for better understanding.
+            </div>
+        </div>
+        
+        <div class="progress-section">
+            <h3>🎯 Your Learning Goals</h3>
+            <p><strong>Total Timeline:</strong> 12-18 weeks</p>
+            <p><strong>Daily Commitment:</strong> 2-3 hours</p>
+            <p><strong>End Result:</strong> Production-ready TradeScout platform</p>
+            
+            <div style="margin-top: 20px;">
+                <h4>Phase Completion Status:</h4>
+                <div id="phaseStatus"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function startJourney() {
+            const progressBar = document.getElementById('overallProgress');
+            progressBar.style.width = '15%';
+            
+            alert('🚀 Welcome to your TradeScout development journey!\n\n📋 Your roadmap:\n✅ Start with Phase 1 - Foundation & Setup\n📚 Follow the Hindi resources provided\n⏰ Study 2-3 hours daily\n🎯 Complete each phase before moving forward\n\nGood luck with your AI trading platform! 💪');
+        }
+        
+        // Animate progress bars on scroll
+        function animateOnScroll() {
+            const phases = document.querySelectorAll('.phase');
+            phases.forEach((phase, index) => {
+                const rect = phase.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    setTimeout(() => {
+                        phase.style.opacity = '1';
+                        phase.style.transform = 'translateY(0)';
+                    }, index * 200);
+                }
+            });
+        }
+        
+        // Update phase status
+        function updatePhaseStatus() {
+            const phaseStatusDiv = document.getElementById('phaseStatus');
+            const phases = [
+                'Foundation & Setup',
+                'Frontend Development', 
+                'AI Integration',
+                'Data Collection',
+                'Deployment',
+                'Testing & Production'
+            ];
+            
+            let statusHTML = '';
+            phases.forEach((phase, index) => {
+                const status = index === 0 ? 'current' : 'upcoming';
+                const icon = index === 0 ? '🔄' : '⏳';
+                statusHTML += `<div style="margin: 10px 0; padding: 10px; background: ${index === 0 ? '#e8f5e8' : '#f8f9fa'}; border-radius: 8px;">
+                    ${icon} Phase ${index + 1}: ${phase} - <strong>${status}</strong>
+                </div>`;
+            });
+            
+            phaseStatusDiv.innerHTML = statusHTML;
+        }
+        
+        // Initialize
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            updatePhaseStatus();
+        });
+        
+        // Add click functionality to phases
+        document.querySelectorAll('.phase').forEach((phase, index) => {
+            phase.addEventListener('click', () => {
+                phase.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    phase.style.transform = 'scale(1)';
+                }, 200);
+                
+                const phaseNumber = index + 1;
+                alert(`📚 Phase ${phaseNumber} Selected!\n\nCheck out the resources provided and start learning. Remember to:\n• Follow the Hindi video tutorials\n• Practice coding daily\n• Build small projects\n• Join communities for help\n\nGood luck! 🚀`);
+            });
+        });
+    </script>
+</body>
+</html>
+Asset 1 of 1
